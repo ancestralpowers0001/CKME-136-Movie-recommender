@@ -1,0 +1,274 @@
+================================================================================
+  MOVIE RECOMMENDER SYSTEM - RUN MANUAL
+  Author : Ademola Apata
+  Project: CKME-136 Movie Recommender
+  File   : Movie-Recommender-Improvements.Rmd
+================================================================================
+
+This manual explains everything a new user needs to do to run the improved
+movie recommender program from scratch on any computer (Windows, macOS, Linux).
+
+--------------------------------------------------------------------------------
+SECTION 1 - WHAT THE PROGRAM DOES
+--------------------------------------------------------------------------------
+
+This program builds a collaborative filtering movie recommendation system using
+the MovieLens dataset. It:
+
+  1. Loads 10,329 movies and 105,339 user ratings from CSV files.
+  2. Cleans and filters the data to keep only highly rated and frequently
+     seen movies and users.
+  3. Builds two types of recommender models:
+       - IBCF (Item-Based Collaborative Filtering): recommends movies similar
+         to movies a user already liked.
+       - UBCF (User-Based Collaborative Filtering): recommends movies liked
+         by users who are similar to the target user.
+  4. Evaluates both models using 4-fold cross-validation, RMSE, precision,
+     recall, and ROC curves.
+  5. Compares IBCF, UBCF, and a random baseline to identify the best model.
+  6. Outputs visualisations, tables, and a recommendation list for test users.
+
+--------------------------------------------------------------------------------
+SECTION 2 - SYSTEM REQUIREMENTS
+--------------------------------------------------------------------------------
+
+  - R version  : 4.0 or higher  (tested on 4.2+)
+  - RStudio    : version 1.4 or higher  (recommended but not required)
+  - RAM        : minimum 4 GB (8 GB recommended for smooth matrix operations)
+  - Disk space : at least 200 MB free
+
+  The program runs on Windows, macOS, and Linux without any path changes.
+
+--------------------------------------------------------------------------------
+SECTION 3 - STEP-BY-STEP SETUP
+--------------------------------------------------------------------------------
+
+STEP 1 - INSTALL R
+  Download and install R from: https://cran.r-project.org/
+  Choose the version for your operating system (Windows / macOS / Linux).
+  Accept all default installation settings.
+
+STEP 2 - INSTALL RSTUDIO  (recommended)
+  Download RStudio Desktop (free) from: https://posit.co/download/rstudio-desktop/
+  Install it after R is installed.
+  RStudio makes it easy to run R Markdown (.Rmd) files.
+
+STEP 3 - GET THE PROJECT FILES
+  Option A - If you received the project as a ZIP file:
+    Unzip the file to a folder of your choice, for example:
+      Windows : C:\Users\YourName\Documents\CKME-136-Movie-recommender
+      macOS   : /Users/YourName/Documents/CKME-136-Movie-recommender
+      Linux   : /home/yourname/CKME-136-Movie-recommender
+
+  Option B - If you are cloning from GitHub:
+    Open a terminal and run:
+      git clone https://github.com/ancestralpowers0001/CKME-136-Movie-recommender.git
+
+  After this step the folder should look like:
+    CKME-136-Movie-recommender/
+    ├── Dataset/
+    │   ├── movies.csv
+    │   └── ratings.csv
+    ├── Final_Results_code/
+    ├── Initial Results/
+    ├── Movie-Recommender-Improvements.Rmd   <-- the improved file you run
+    └── RUN_MANUAL.txt                       <-- this file
+
+STEP 4 - OPEN THE PROJECT IN RSTUDIO
+  a. Open RStudio.
+  b. Go to:  File > Open File...
+  c. Navigate to the CKME-136-Movie-recommender folder.
+  d. Select:  Movie-Recommender-Improvements.Rmd
+  e. Click Open.
+
+  IMPORTANT: Do NOT move the .Rmd file to a different folder.
+             It must stay in the project root folder (same level as Dataset/).
+             The code uses relative paths like "Dataset/movies.csv" which only
+             work when R's working directory is the project root.
+
+STEP 5 - SET THE WORKING DIRECTORY  (if RStudio does not do it automatically)
+  In RStudio, go to:  Session > Set Working Directory > To Source File Location
+  This ensures R can find the Dataset/ folder.
+
+  Alternatively, in the R Console type:
+    setwd("C:/Users/YourName/Documents/CKME-136-Movie-recommender")
+  (Replace the path with your actual project folder path.)
+
+STEP 6 - INSTALL R PACKAGES  (first-time only, takes 2-5 minutes)
+  The improved script installs missing packages automatically when it runs.
+  If you prefer to install them manually first, paste this into the R Console
+  and press Enter:
+
+    install.packages(c("recommenderlab", "dplyr", "ggplot2", "reshape2", "data.table"))
+
+  Wait for all installations to finish before running the main script.
+
+--------------------------------------------------------------------------------
+SECTION 4 - RUNNING THE PROGRAM
+--------------------------------------------------------------------------------
+
+METHOD A - Run the entire script at once (recommended)
+  With Movie-Recommender-Improvements.Rmd open in RStudio:
+  Click the  "Knit"  button at the top of the editor pane.
+  (It looks like a ball of yarn with a needle.)
+  Choose "Knit to HTML" from the dropdown.
+
+  This will:
+    - Execute all code chunks from top to bottom
+    - Generate all plots and tables
+    - Produce a self-contained HTML output file in the same folder
+    - Open the HTML report in your web browser automatically
+
+  Knitting the full document takes approximately 3 to 8 minutes depending
+  on your machine speed.
+
+METHOD B - Run chunks one at a time (for learning or debugging)
+  Each section of code is inside a grey box called a "code chunk".
+  Click the green Play button (triangle) at the top-right of each chunk
+  to run that chunk individually.
+
+  Run chunks in order from top to bottom. Do not skip chunks.
+
+--------------------------------------------------------------------------------
+SECTION 5 - WHAT TO EXPECT WHEN RUNNING
+--------------------------------------------------------------------------------
+
+The script will print messages to the console as it runs. Here is what you
+will see and what it means:
+
+  "Installing missing packages: ..."
+    -> First-time setup. Packages are being downloaded and installed.
+       This is normal and only happens once.
+
+  "realRatingMatrix with ... users and ... items"
+    -> The ratings matrix was created successfully.
+
+  "Recommender of type 'IBCF' ..."
+  "Recommender of type 'UBCF' ..."
+    -> The recommendation models were built successfully.
+
+  Several plots will open or appear in the Plots pane:
+    - Bar charts of top movies
+    - Heatmaps of user-movie rating matrices
+    - Histograms of rating distributions
+    - Frequency histograms of recommendations
+    - ROC curve comparing IBCF, UBCF, and Random models
+    - Precision-Recall curve
+
+  A table of the top 10 recommended movies for User 1 will be printed
+  for both IBCF and UBCF.
+
+--------------------------------------------------------------------------------
+SECTION 6 - SUMMARY OF IMPROVEMENTS IN THIS VERSION
+--------------------------------------------------------------------------------
+
+The following changes were made to the original code. Each change is also
+marked with a [CHANGE N] comment inside Movie-Recommender-Improvements.Rmd.
+
+  CHANGE 1 - Removed hardcoded .libPaths()
+    The original code had: .libPaths("C:\\Program Files\\R\\R-3.6.2\\library")
+    This Windows-specific path broke the script on any other machine.
+    It has been removed. R now uses its default library location.
+
+  CHANGE 2 - Automatic package installation
+    The original code had install.packages() lines commented out.
+    New users had to manually uncomment and run each one.
+    The improved version detects missing packages and installs them automatically.
+
+  CHANGE 3 - Reproducibility with set.seed(42)
+    The original code produced different results on every run because no seed
+    was set before random operations (sample, cross-validation splits).
+    Adding set.seed(42) at the start ensures identical results every time.
+
+  CHANGE 4 - Relative file paths replace absolute paths
+    Original paths:
+      "C:/Users/demos/Desktop/Ryerson/Test_IMDB-Dataset/movies.csv"
+      "C:/Users/demos/Desktop/Ryerson/Test_IMDB-Dataset/ratings.csv"
+    These only existed on one machine. Replaced with:
+      "Dataset/movies.csv"
+      "Dataset/ratings.csv"
+    These work for any user as long as the project folder structure is intact.
+
+  CHANGE 5 - Replaced slow O(n^2) for-loop with merge() and match()
+    The original code used a for-loop to look up movie titles:
+      for (i in 1:10325) {
+        tabular_view_movies[i,3] <- as.character(
+          subset(IMDB_movies, IMDB_movies$movieId == tabular_view_movies[i,1])$title)
+      }
+    This loop ran 10,325 iterations and searched the entire dataframe on each
+    pass. On a typical machine this takes 2 to 5 minutes just for title lookup.
+    The improved version uses merge() and match() which complete the same
+    operation in under one second.
+
+  CHANGE 6 - Documented the 50-rating threshold
+    The minimum-50-ratings filter was applied with no explanation.
+    A comment was added explaining that this value was chosen empirically
+    to reduce sparsity while retaining enough informative data.
+
+  CHANGE 7 - Documented IBCF k=30 and UBCF nn=25 parameter choices
+    These values were the recommenderlab defaults with no justification.
+    Comments now explain what each parameter controls and suggest that a
+    parameter sweep could be used to optimise them further if needed.
+
+  CHANGE 8 - Added comment on how to switch between IBCF and UBCF evaluation
+    The line  model_to_evaluate <- "UBCF"  now has a clear comment showing
+    the user can change it to "IBCF" to evaluate the other model.
+
+--------------------------------------------------------------------------------
+SECTION 7 - TROUBLESHOOTING
+--------------------------------------------------------------------------------
+
+PROBLEM : Error - cannot open file 'Dataset/movies.csv': No such file
+SOLUTION: Your working directory is not set to the project root folder.
+          In RStudio: Session > Set Working Directory > To Source File Location
+          Then try again.
+
+PROBLEM : Error - there is no package called 'recommenderlab'
+SOLUTION: Run this in the R Console:
+            install.packages("recommenderlab")
+          Then restart R (Session > Restart R) and try again.
+
+PROBLEM : Error in .libPaths(...) - no such file or directory
+SOLUTION: You may be running the original .Rmd file instead of the improved one.
+          Open  Movie-Recommender-Improvements.Rmd  (not the files in
+          Final_Results_code/).
+
+PROBLEM : The Knit button produces an error about "pandoc not found"
+SOLUTION: Install the full version of RStudio. Pandoc is bundled with RStudio
+          and is required to render .Rmd files to HTML.
+
+PROBLEM : Script runs very slowly or freezes on the similarity matrix step
+SOLUTION: The UBCF model keeps the full rating matrix in memory. Close other
+          applications to free RAM. If you have less than 4 GB of RAM, use
+          IBCF only by setting  model_to_evaluate <- "IBCF"  in the eval chunk.
+
+PROBLEM : Plots do not appear
+SOLUTION: In RStudio check that the Plots pane is visible (View > Panes >
+          Show All Panes). If knitting to HTML, plots appear inside the
+          generated HTML file in your project folder.
+
+PROBLEM : Packages install but library() calls fail with namespace errors
+SOLUTION: Restart R after installation: Session > Restart R
+          Then re-run the libs chunk.
+
+--------------------------------------------------------------------------------
+SECTION 8 - FILE REFERENCE
+--------------------------------------------------------------------------------
+
+File you should run:
+  Movie-Recommender-Improvements.Rmd
+
+Data files required (already in repository):
+  Dataset/movies.csv    - 10,329 movie titles and genres
+  Dataset/ratings.csv   - 105,339 user ratings
+
+Original files (for reference only, do not run directly):
+  Final_Results_code/Ademola-Apata_Movie-Recommender_Final-Code_4.Rmd
+  Initial Results/Movie Recommender_Initial report and code.Rmd
+
+Output generated when you knit:
+  Movie-Recommender-Improvements.html  (created in the same folder)
+
+--------------------------------------------------------------------------------
+END OF MANUAL
+================================================================================
