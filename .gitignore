@@ -1,0 +1,21 @@
+# ── Private files – local only, never pushed to the remote repository ────────
+# These files are visible only to you on your local machine.
+Movie-Recommender-Advanced.Rmd
+Movie-Recommender-Advanced.html
+Movie-Recommender-Advanced.pdf
+shiny_app.R
+
+# ── R session artefacts ───────────────────────────────────────────────────────
+.Rhistory
+.RData
+.Rproj.user/
+*.Rproj
+
+# ── R Markdown cache and output ───────────────────────────────────────────────
+*_cache/
+*_files/
+Movie-Recommender-Advanced_files/
+
+# ── OS noise ──────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
